@@ -1,0 +1,120 @@
+version: "v0.4"
+
+project:
+  name: "Browkin-Schinzel Infinite Family of Noncototients (Erdos Problem 418 Solution Variant)"
+  description: >-
+    Lean 4 formalization of Erdos418.erdos_418.variants.soln from
+    google-deepmind/formal-conjectures: Browkin and Schinzel (1995) proved that
+    every integer of the form 2^(k + 1) * 509203 (for all k : Nat) is a
+    noncototient, i.e. never equal to n - phi(n) for any natural number n. The
+    proof combines the mod-24 Riesel covering congruence system {3, 5, 7, 13,
+    17, 241} proving 2^r * 509203 - 1 is composite for all r >= 1, structural
+    parity and squarefreeness reductions for 2 * m - phi(m) = 2^r * 509203,
+    elimination of two-prime products via 1018408 = 8 * 127301, and a
+    soundness-proved kernel-checked prefix pruning tree over odd primes up to
+    577 for squarefree odd integers with three or more prime factors.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N25"]
+
+sources:
+  - title: "On integers not of the form n - phi(n)"
+    authors:
+      - "Jerzy Browkin"
+      - "Andrzej Schinzel"
+    id: "https://eudml.org/doc/210323"
+    type: "paper"
+    location: "Colloquium Mathematicum 68 (1995), no. 1, 55-58"
+    relationship: "formalizes"
+    note: >-
+      Proves unconditionally that 2^k * 509203 is not of the form n - phi(n)
+      for every integer k >= 1, answering the question of Erdos and Sierpinski.
+      Finite arithmetic checks over the mod-24 covering set and the odd-prime
+      prefix pruning tree up to 577 are discharged by standard Lean kernel
+      decide (zero native_decide).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/418.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of the target theorem statement
+      Erdos418.erdos_418.variants.soln.
+
+status:
+  scope: >-
+    Proved: Erdos418.erdos_418.variants.soln (for all k, 2^(k + 1) * 509203 is
+    not of the form n - n.totient). Finite modular covering checks and the
+    soundness-verified branch-and-bound tree over odd primes <= 577 use
+    standard kernel decide (zero native_decide); the universal quantification
+    over all k and n is proved structurally. Outside scope: the open variants
+    erdos_418.variants.odd_noncototient and erdos_418.variants.density, and the
+    untouchable density variant erdos_418.variants.sigma.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI coding agent formalized the Browkin-Schinzel reduction and
+        soundness-proved kernel pruning tree in Lean 4 + Mathlib and verified
+        Solution against Challenge via lake comparator across Lean, NanoDa,
+        and con-ron kernels on Lean v4.37.0-rc1.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human author directed the agent fleet to prove unproved statements
+        in google-deepmind/formal-conjectures without sorry or native_decide
+        and package verified proofs in the Palomar layout.
+  spend_usd: "not tracked"
+  notes: >-
+    Produced by an AI coding agent and mechanically checked by Lean, NanoDa,
+    and con-ron via lake comparator. The human author directed the work and is
+    responsible for this repository, without line-by-line human proof review.
+
+fidelity:
+  divergences: >-
+    None in the target statement: Erdos418.erdos_418.variants.soln matches
+    FormalConjectures/ErdosProblems/418.lean in
+    google-deepmind/formal-conjectures character-for-character, importing
+    Mathlib.Data.Nat.Totient directly in Challenge.lean instead of
+    FormalConjecturesUtil.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini (Google)"
+  notes: >-
+    Theorem statement in Challenge.lean was checked character-for-character
+    against google-deepmind/formal-conjectures, and Solution was checked
+    against Challenge across Lean's default kernel, NanoDa, and con-ron with
+    lake comparator. No human line-by-line proof review has been done.
+
+alignment:
+  namespace: "Erdos418"
+  statements:
+    - source: "Browkin and Schinzel (1995), Theorem; FormalConjectures/ErdosProblems/418.lean"
+      lean: "Erdos418.erdos_418.variants.soln"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+
+acknowledgements: >-
+  Mathlib; Jerzy Browkin and Andrzej Schinzel;
+  google-deepmind/formal-conjectures.

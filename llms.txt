@@ -1,0 +1,23 @@
+# Browkin-Schinzel Noncototient Theorem (Erdos Problem 418 Solution Variant, Lean 4 Formalization)
+
+> Machine-checked Lean 4 + Mathlib proof of `Erdos418.erdos_418.variants.soln` from `google-deepmind/formal-conjectures` (commit `80b5e122847483703fb0590189ef3d101a9f1f76`): every integer of the form `2^(k + 1) * 509203` (`k >= 0`) is not of the form `n - phi(n)` for any `n : Nat`.
+
+## Scope and Honesty
+- Proved unconditionally (0 `sorry`, 0 `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only): `{ 2 ^ (k + 1) * 509203 | k } ⊆ { (n - n.totient : ℕ) | n }ᶜ`.
+- Finite arithmetic checks over the mod-24 Riesel covering set `{3, 5, 7, 13, 17, 241}` and the soundness-proved prefix pruning tree over odd primes `<= 577` use 41 calls to Lean's standard kernel `decide`; universal quantification over all `k, n : Nat` is proved structurally.
+- Out of scope / NOT proved: open variants `erdos_418.variants.odd_noncototient` and `erdos_418.variants.density`, and the untouchable density variant `erdos_418.variants.sigma`.
+
+## Core Files
+- `Challenge.lean`: Verbatim target theorem statement from `FormalConjectures/ErdosProblems/418.lean`.
+- `Erdos418Soln/BrowkinSchinzel.lean`: Full unconditional Lean 4 + Mathlib proof (`920` lines).
+- `Erdos418Soln.lean` & `Solution.lean`: Module system root entrypoints exporting `Erdos418.erdos_418.variants.soln`.
+- `comparator.json`: Palomar comparator specification (`challenge_module: Challenge`, `solution_module: Solution`, permitted axioms `propext`, `Quot.sound`, `Classical.choice`).
+- `formalization.yaml`: Palomar v0.4 metadata (`license: Apache-2.0`, `sorry_count: 0`).
+- `scripts/check-lean-sources.py` & `scripts/verify-comparator.sh`: Source hygiene and 3-kernel (`Lean default`, `nanoda`, `con-ron`) comparator verification scripts.
+
+## Primary References
+- Browkin, J., & Schinzel, A. (1995). On integers not of the form `n - phi(n)`. Colloquium Mathematicum, 68(1), 55-58. https://eudml.org/doc/210323
+- Google DeepMind Formal Conjectures: https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/418.lean
+
+## Author
+- Alp Albayrak (ORCID: https://orcid.org/0009-0008-9737-4477)
